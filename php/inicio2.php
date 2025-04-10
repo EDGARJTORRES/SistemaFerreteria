@@ -23,6 +23,11 @@
             <a href="#" data-target="salir"><i class="fas fa-sign-out-alt"></i> Salir</a>
     </div>
     <div class="content" style="position: relative; height: 100vh; overflow-y: auto; padding: 20px;">
+    <?php
+            if (isset($_GET['target']) && file_exists($_GET['target'])) {
+                include($_GET['target']);
+            } 
+        ?>
             <div class="container text-left mt-5 p-4 rounded" 
                 style="background-color: white; 
                         border-radius: 8px;

@@ -39,15 +39,15 @@
                                         <div class="form-row">
                                             <div class="form-group col-md-6">
                                                 <label for="nombres">Nombres</label>
-                                                <input type="text" class="form-control" id="nombres" name="nombres" required>
+                                                <input type="text" class="form-control" id="nombres" name="nombres" required pattern="[A-Za-zÁ-ÿ\s]+" title="Solo se permiten letras y espacios">
                                             </div>
                                             <div class="form-group col-md-6">
                                                 <label for="apellido_paterno">Apellido Paterno</label>
-                                                <input type="text" class="form-control" id="apellido_paterno" name="apellido_paterno" required>
+                                                <input type="text" class="form-control" id="apellido_paterno" name="apellido_paterno" required pattern="[A-Za-zÁ-ÿ\s]+" title="Solo se permiten letras y espacios">
                                             </div>
                                             <div class="form-group col-md-6">
                                                 <label for="apellido_materno">Apellido Materno</label>
-                                                <input type="text" class="form-control" id="apellido_materno" name="apellido_materno" required>
+                                                <input type="text" class="form-control" id="apellido_materno" name="apellido_materno" required pattern="[A-Za-zÁ-ÿ\s]+" title="Solo se permiten letras y espacios">
                                             </div>
                                             <div class="form-group col-md-6">
                                                 <label for="fecha_registro">Fecha de Registro</label>
@@ -58,6 +58,7 @@
                                                 <input type="text" class="form-control" id="dni" name="dni" required 
                                                     maxlength="8" pattern="\d{8}" title="Debe ingresar exactamente 8 dígitos" 
                                                     oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0,8);">
+                                                <span id="dni-msg" style="color: red; font-size: 14px;"></span>
                                             </div>
                                             <div class="form-group col-md-6">
                                                 <label for="telefono1">Teléfono 1</label>
@@ -237,22 +238,60 @@
             </nav>
         </div>
     <div>
-    
-    
-    <script>
-            $('#form').submit(function(event) {
-            event.preventDefault(); // Prevenir el envío por defecto
+ <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+ <script>
+$(document).ready(function() {
+    // Validar el DNI en tiempo real
+    $('#dni').on('input', function() {
+        var dni = $(this).val();
+
+        if (dni.length === 8) { 
             $.ajax({
-                type: 'POST',
-                url: 'empleado/registro_empleado.php',
-                data: $(this).serialize(),
+                url: 'empleado/verificar_dni.php',  // Verificar el DNI
+                method: 'POST',
+                data: { dni: dni },
                 success: function(response) {
-                    $('#myModal').modal('hide'); // Cierra el modal
-                    // Aquí puedes agregar el código para mostrar un mensaje de éxito
-                },
-                error: function() {
-                    alert('Error al enviar el formulario.');
+                    if (response === 'existe') {
+                        $('#dni-msg').text('Este DNI ya está registrado');
+                        $('#dni').css('border-color', 'red'); 
+                    } else {
+                        $('#dni-msg').text('');
+                        $('#dni').css('border-color', ''); 
+                    }
                 }
             });
+        } else {
+            $('#dni-msg').text('');
+            $('#dni').css('border-color', ''); 
+        }
+    });
+    $('#form').on('submit', function(e) {
+        e.preventDefault(); 
+
+        var dni = $('#dni').val();
+        $.ajax({
+            url: 'empleado/verificar_dni.php', 
+            method: 'POST',
+            data: { dni: dni },
+            success: function(response) {
+                if (response === 'existe') {
+                    alert('El DNI ya está registrado. No se puede guardar.');
+                } else {
+                    $.ajax({
+                        url: 'empleado/registro_empleado.php', 
+                        method: 'POST',
+                        data: $('#form').serialize(), 
+                        success: function(result) {
+                            alert('Empleado registrado exitosamente');
+                            $('#myModal').modal('hide'); 
+                        },
+                        error: function() {
+                            alert('Hubo un error al registrar al empleado');
+                        }
+                    });
+                }
+            }
         });
-    </script>
+    });
+});
+</script>

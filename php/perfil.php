@@ -26,7 +26,7 @@
     </style>
 </head>
 <body>
-    <div class="container mt-2">
+    <div class="container mt-3">
             <div class="form-container row">
                 <div class="col-md-2 text-center">
                     <div class="contener-imgPerfil">
@@ -85,47 +85,47 @@
 
             </div>
         </div>
-    <div class="container mt-2">
+    <div class="container mt-3">
        <div class="form-container row ">
-            <div class="col-lg-5 text-center">
+            <div class="col-lg-6 text-center">
                 <div class="contener-imgeditar">
                     <img src="../img/3657984.jpg" class="img-fluid rounded" alt="Editar Imagen">
                 </div>
             </div>
-        <div class="col-lg-6">
-            <div class="editarinfo-perfil">
-                <div class="titulo-iditarinfo-perfil mb-4">
-                    <h3>Revisa y actualiza tus datos de inicio de sesión</h3>
-                </div>
-                <div class="form-group">
-                    <div class="input-group">
-                        <div class="input-group-prepend">
-                            <span class="input-group-text"><i class="fas fa-user"></i></span>
-                        </div>
-                        <input type="text" class="form-control" id="nuevoUsuario" placeholder="Nuevo Nombre de Usuario">
+            <div class="col-lg-6">
+                <div class="editarinfo-perfil">
+                    <div class="titulo-iditarinfo-perfil mb-4">
+                        <h3>Revisa y actualiza tus datos de inicio de sesión</h3>
                     </div>
-                </div>
-
-                <div class="titulo-actualizarcontra mt-4">
-                    <h2 class="h4">Actualiza tu Contraseña</h2>
-                </div>
-
-                <div class="form-group">
-                    <div class="input-group">
-                        <div class="input-group-prepend">
-                            <span class="input-group-text"><i class="fas fa-lock"></i></span>
+                    <div class="form-group">
+                        <div class="input-group">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text"><i class="fas fa-user"></i></span>
+                            </div>
+                            <input type="text" class="form-control" id="nuevoUsuario" placeholder="Nuevo Nombre de Usuario">
                         </div>
-                        <input type="password" class="form-control" id="nuevaContraseña" placeholder="Nueva Contraseña">
                     </div>
-                    <button 
-                        class="btn mt-4" 
-                        style="background-color: rgb(255, 145, 0); border: none; color: white;" 
-                        type="submit">
-                        Actualizar
-                    </button>
+
+                    <div class="titulo-actualizarcontra mt-4">
+                        <h2 class="h4">Actualiza tu Contraseña</h2>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="input-group">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text"><i class="fas fa-lock"></i></span>
+                            </div>
+                            <input type="password" class="form-control" id="nuevaContraseña" placeholder="Nueva Contraseña">
+                        </div>
+                        <button 
+                            class="btn mt-4" 
+                            style="background-color: rgb(30, 216, 216); border: none; color: white;" 
+                            type="submit">
+                            Actualizar
+                        </button>
+                    </div>
                 </div>
             </div>
-        </div>
     </div>
 </div>
     <!-- JS de Bootstrap -->

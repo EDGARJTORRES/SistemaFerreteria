@@ -29,7 +29,7 @@ if (!empty($_POST["btn_registrarEmp"])) {
 
         if ($check_sql->num_rows > 0) {
             echo( "<script>alert('El DNI ingresado ya está registrado en nuestro sistema. Por favor, verifique los datos o intente con otro DNI.');</script>");
-            echo( "<script>window.location.href='../inicio.php?target=empleado.php';</script>");
+            exit();
         } else {
             
             $sql = $conexion->prepare("INSERT INTO empleado

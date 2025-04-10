@@ -25,7 +25,9 @@
             border-radius: 6px;
         }
         .help-content {
-            margin-top: 30px;
+            margin: 30px;
+            padding: 20px;
+            text-align: justify;
         }
         .modal-header {
             background-color: #17a2b8;
@@ -61,11 +63,18 @@
                 <button class="btn btn-danger" id="btnSoporte" data-toggle="modal" data-target="#supportModal">
                     <i class="fas fa-headset"></i> Contactar Soporte
                 </button>
-         </div>     
-        <div class="help-content">
-            <h5>¿Cómo usar el sistema?</h5>
-            <p>Este sistema te permite gestionar las ventas de productos, actualizar el stock, generar reportes, y mucho más. Haz clic en el botón de "Ver Instrucciones" para obtener más detalles.</p>
-        </div>
+         </div>
+        <div class="form-row">     
+            <div class="form-group col-md-4 help-content">
+                <h5>¿Cómo usar el sistema?</h5>
+                <p class="lead" style="color: #343a40; padding-bottom: 15px;">
+                Este sistema te permite gestionar las ventas de productos, actualizar el stock, generar reportes, y mucho más. Haz clic en el botón de "Ver Instrucciones" para obtener más detalles.
+                </p>
+            </div>
+
+            <div class="form-group col-md-7 contenedor-img">
+                <img src="../img/fondosoporte.jpg" alt="Ayuda" class="img-fluid" style=" width: 100%; height: auto;">
+            </div>
         
        </div>
 </div>
