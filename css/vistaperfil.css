@@ -1,0 +1,16 @@
+html{
+    overflow-x: hidden;
+    font-family: "Montserrat";
+ }
+ .form-container {
+    background-color: rgb(255, 255, 255);
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    font-size: 0.875rem;
+}   
+.form-container h3 {
+    margin-top: 60px;
+    font-size: 1.5rem;
+    color: #333;
+}

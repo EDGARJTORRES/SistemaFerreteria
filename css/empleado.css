@@ -1,0 +1,58 @@
+
+body, h1, form {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Montserrat";
+}
+
+
+ .form-container {
+            background-color: rgb(255, 255, 255);
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            font-size: 0.875rem;
+        }   
+        .titulo1 {
+            margin: 0 auto;
+            width: fit-content;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 10px;
+            border-radius: 6px;
+            color: white;
+            }
+        .modal-header {
+            background-color: #17a2b8;
+            padding: 0.5rem 1rem !important;
+        }
+        .titulo {
+          color: #004085;
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          background-color:rgb(247, 249, 250);
+          padding: 10px 10px;
+          border-left: 5px solid  #17a2b8;
+          border-radius: 6px;
+        }       
+
+ .table-responsive{
+      background-color: white;
+      border-radius: 8px;
+            font-size: 0.7rem;
+        }
+ 
+.table a {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.3s ease;
+}
+
+.table a:hover {
+    color: #ffffff; /* Color del enlace al pasar el ratón */
+}

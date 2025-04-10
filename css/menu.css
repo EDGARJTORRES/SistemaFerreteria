@@ -1,0 +1,50 @@
+html{
+    overflow-x: hidden;
+    font-family: "Montserrat";
+ }
+
+body {
+    display: flex;
+}
+
+.sidebar {
+    width: 200px;
+    background: linear-gradient(45deg, #000000,  #17a2b8,#000000);    
+    color: white;
+    transition: width 0.3s;
+    height: auto;
+    overflow: hidden;
+}
+
+.sidebar img {
+    width: 70%;
+    object-fit: cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 10px auto;
+}
+
+.sidebar a {
+    color: white;
+    text-decoration: none;
+    display: block;
+    padding: 15px;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.sidebar a:hover {
+    color: white;
+    text-decoration: none;
+}
+
+.sidebar .active {
+    background-color: #0b5e6b;
+    border-left: 5px solid  #ffffff;
+    color: white;
+    text-decoration: none;
+}
+
+.content {
+    flex-grow: 1;
+}
