@@ -46,13 +46,14 @@ body, h1, form {
             font-size: 0.7rem;
         }
  
-.table a {
+.table a button {
     color: #ffffff;
     text-decoration: none;
     font-weight: bold;
     transition: color 0.3s ease;
 }
 
-.table a:hover {
+.table a button:hover {
     color: #ffffff; /* Color del enlace al pasar el ratón */
 }
+

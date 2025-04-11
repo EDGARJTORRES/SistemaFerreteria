@@ -18,6 +18,7 @@
         <img src="../img/fondo2.png" alt="Ferretería" class="fondo-menu">
             <a href="#" class="active" data-target="inicio"><i class="fas fa-home"></i> Inicio</a>
             <a href="#" data-target="venta.php"><i class="fas fa-shopping-cart"></i> Ventas</a>
+            <a href="#" data-target="cliente.php"><i class="fas fa-user-friends"></i> Clientes</a>
             <a href="#" data-target="perfil.php"><i class="fas fa-edit"></i> Editar Perfil</a>
             <a href="#" data-target="ayuda.php"><i class="fas fa-question-circle"></i> Ayuda</a>
             <a href="#" data-target="salir"><i class="fas fa-sign-out-alt"></i> Salir</a>

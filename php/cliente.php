@@ -6,31 +6,18 @@
     <link  rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.bundle.min.js"></script>
-    <style>
-     .titulo {
-      color: #004085;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      background-color:rgb(247, 249, 250);
-      padding: 10px 15px;
-      border-left: 5px solid  #17a2b8;
-      border-radius: 6px;
-    }
-    
-    </style>
     <div class="container">
         <div class="container mt-0 mb-0">
             <div class="form-row">
                 <div class="form-group col-md-6 mb-0">
                 </div>
                 <div class="form-group col-md-3  mb-0">
-                    <a href="empleado/exportar_empleado.php" class="btn btn-success">
+                    <a href="cliente/exportar_pnatural.php" class="btn btn-success">
                       <i class="fas fa-file-excel"></i> Exp. Persona Natural
                     </a>
                  </div>
                 <div class="form-group col-md-3  mb-0">
-                    <a href="empleado/exportar_empleado.php" class="btn btn-success">
+                    <a href="cliente/exportar_pjuridica.php" class="btn btn-success">
                       <i class="fas fa-file-excel"></i> Exp. Persona Juridica
                     </a>
                 </div>
@@ -87,9 +74,9 @@
                     </form>
                 </div>
                 <div class="form-group col-md-6 mb-0">
-                    <div class="table-responsive">
-                        <table class="table table-hover table-bordered">
-                            <thead class="thead-dark">
+                    <div class="table-table-responsive mx-n1 px-1 scrollbar">
+                        <table class="table fs-9 mb-0 border-top border-translucent table-hover">
+                            <thead>
                                 <tr>
                                     <th>Nombres</th>
                                     <th>Apellidos</th>
@@ -122,11 +109,17 @@
                                     echo "<td>" . $row['apellidos'] . "</td>";
                                     echo "<td>" . $row['dni'] . "</td>";
                                     echo "<td>
-                                        </td>";
+                                        <a href='proveedor/editar_proveedor.php?id=" . urlencode($row['id_cliente_natural']) . "' class='btn btn-warning btn-sm me-3'>
+                                            <i class='fas fa-edit'></i>
+                                        </a> 
+                                        <a href='proveedor/eliminar_proveedor.php?id=" . urlencode($row['id_cliente_natural']) . "' class='btn btn-danger btn-sm'>
+                                            <i class='fas fa-trash'></i>
+                                        </a>
+                                    </td>";
                                     echo "</tr>";
                                 }
                             } else {
-                                echo "<tr><td colspan='11' class='text-center'>No se encontraron resultados</td></tr>";
+                                echo "<tr><td colspan='10' class='text-center'>No se encontraron resultados</td></tr>";
                             }
                             ?>
                             </tbody>
@@ -134,12 +127,13 @@
                     </div>
                 </div>
                 <div class="form-group col-md-6 mb-0">
-                    <div class="table-responsive">
-                        <table class="table table-hover table-bordered">
-                            <thead class="thead-dark">
+                <div class="table-table-responsive mx-n1 px-1 scrollbar">
+                        <table class="table fs-9 mb-0 border-top border-translucent table-hover">
+                            <thead>
                                 <tr>
                                     <th>Razon Social</th>
                                     <th>Ruc</th>
+                                    <th>Representante</th>
                                     <th>Acc.</th>
                                 </tr>
                             </thead>
@@ -165,12 +159,19 @@
                                     echo "<tr>";
                                     echo "<td>" . $row['razon_social'] . "</td>";
                                     echo "<td>" . $row['ruc'] . "</td>";
+                                    echo "<td>" . $row['representante'] . "</td>";
                                     echo "<td>
-                                        </td>";
+                                        <a href='proveedor/editar_proveedor.php?id=" . urlencode($row['id_cliente_juridica']) . "' class='btn btn-warning btn-sm me-2'>
+                                            <i class='fas fa-edit'></i>
+                                        </a> 
+                                        <a href='proveedor/eliminar_proveedor.php?id=" . urlencode($row['id_cliente_juridica']) . "' class='btn btn-danger btn-sm'>
+                                            <i class='fas fa-trash'></i>
+                                        </a>
+                                    </td>";
                                     echo "</tr>";
                                 }
                             } else {
-                                echo "<tr><td colspan='11' class='text-center'>No se encontraron resultados</td></tr>";
+                                echo "<tr><td colspan='10' class='text-center'>No se encontraron resultados</td></tr>";
                             }
                             ?>
                             </tbody>

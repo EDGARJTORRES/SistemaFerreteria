@@ -5,54 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ayuda al Usuario</title>
     <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="../css/empleado.css">
+    <link rel="stylesheet" href="../css/ayuda.css">
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
-    <style>
-        body {
-            font-family: 'Montserrat', sans-serif;
-            background-color: #f8f9fa;
-        }
-        .titulo {
-            color: #004085;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            background-color: rgb(247, 249, 250);
-            padding: 10px 15px;
-            border-left: 5px solid #17a2b8;
-            border-radius: 6px;
-        }
-        .help-content {
-            margin: 30px;
-            padding: 20px;
-            text-align: justify;
-        }
-        .modal-header {
-            background-color: #17a2b8;
-            color: white;
-        }
-        .modal-body {
-            padding: 20px;
-        }
-        .flash-messages{
-            position: fixed;
-            top: 10px;
-            right: 10px;
-            z-index: 1000;
-            width: auto;
-        }
-    </style>
 </head>
 
 <body>
-<div class="container mt-3">
+<div class="container mt-2">
        <div class="form-container">
-        <div class="titulo mb-4">
-            <i class="fas fa-question-circle" style="color: #17a2b8;"></i> 
-            <h4>Ayuda al Usuario</h4>
-        </div>
+        <h4 class="titulo mb-4"><i class="fas fa-question-circle" style="color: #17a2b8;"></i>Ayuda al Usuario</h4>
         <div class="form-row">
            <div class="form-group col-md-3">
                 <button class="btn btn-info" id="btnAyuda" data-toggle="modal" data-target="#helpModal">

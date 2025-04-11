@@ -55,18 +55,6 @@ if ($productos_result) {
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
     <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.bundle.min.js"></script>
-    <style>
-        .titulo {
-            color: #004085;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            background-color: rgb(247, 249, 250);
-            padding: 10px 15px;
-            border-left: 5px solid #17a2b8;
-            border-radius: 6px;
-        }
-    </style>
 </head>
 <body>
 <div class="container">

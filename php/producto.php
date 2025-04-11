@@ -1,7 +1,8 @@
     
     <link rel="stylesheet" href="../css/empleado.css">
     <title>Registro de Productos</title>
-    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css" rel="stylesheet"
+     integrity="sha384-SgOJa3DmI69IUzQ2PVdRZhwQ+dy64/BUtbMJw1MZ8t5HZApcHrRKUc4W0kG879m7" crossorigin="anonymous">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
     <link  rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
@@ -39,16 +40,19 @@
                                         <div class="form-row">
                                             <div class="form-group col-md-6">
                                                 <label for="nombre">Nombre</label>
-                                                <input type="text" class="form-control" id="nombre" name="nombre" required>
+                                                <input type="text" class="form-control" id="nombre" name="nombre" required 
+                                                    pattern="[A-Za-záéíóúÁÉÍÓÚÑñ\s]+" title="Solo se permiten letras y espacios">
                                             </div>
                                             <div class="form-group col-md-6">
                                                 <label for="categoria">Categoría</label>
-                                                <input type="text" class="form-control" id="categoria" name="categoria" required>
+                                                <input type="text" class="form-control" id="categoria" name="categoria" required 
+                                                    pattern="[A-Za-záéíóúÁÉÍÓÚÑñ\s]+" title="Solo se permiten letras y espacios">
                                             </div>
                                             <div class="form-group col-md-6">
                                                 <label for="marca">Marca</label>
-                                                <input type="text" class="form-control" id="marca" name="marca" required>
-                                            </div>                          
+                                                <input type="text" class="form-control" id="marca" name="marca" required 
+                                                    pattern="[A-Za-záéíóúÁÉÍÓÚÑñ\s]+" title="Solo se permiten letras y espacios">
+                                            </div>
                                             <div class="form-group col-md-6">
                                                 <label for="precio">Precio (S/.)</label>
                                                 <input type="number" class="form-control" id="precio" name="precio" step="0.01" min="0" required>
@@ -127,28 +131,28 @@
                 </div>
 
             </form>
-            <div class="table-responsive">
-                <table class="table table-hover table-bordered">
-                    <thead class="thead-dark">
+            <div class="table-table-responsive mx-n1 px-1 scrollbar">
+                <table class="table fs-9 mb-0 border-top border-translucent table-hover">
+                    <thead>
                         <tr>
-                            <th>Nombre</th>
-                            <th>Categoría</th>
-                            <th>Marca</th>
-                            <th>Precio (S/.)</th>
-                            <th>Stock</th>
-                            <th>Fecha de Registro</th>
-                            <th>Descripción</th>
-                            <th>Proveedor</th>
-                            <th>Acc.</th>
+                            <th class="sort white-space-nowrap align-middle desc " scope="col">Nombre</th>
+                            <th class="sort white-space-nowrap align-middle desc " scope="col">Categoría</th>
+                            <th class="sort white-space-nowrap align-middle desc " scope="col">Marca</th>
+                            <th class="sort white-space-nowrap align-middle desc " scope="col">Precio (S/.)</th>
+                            <th class="sort white-space-nowrap align-middle desc " scope="col">Stock</th>
+                            <th class="sort white-space-nowrap align-middle desc " scope="col">Fecha de Registro</th>
+                            <th class="sort white-space-nowrap align-middle desc " scope="col">Descripción</th>
+                            <th class="sort white-space-nowrap align-middle desc " scope="col">Proveedor</th>
+                            <th class="sort white-space-nowrap align-middle desc " scope="col">Acc.</th>
                         </tr>
                     </thead>
                     <tbody>
                     <?php
                     include("conexion_bd.php");
-                    $resultsPerPage = 5;
-                    $currentPage = isset($_GET['page']) && is_numeric($_GET['page']) ? (int) $_GET['page'] : 1;
-                    $currentPage = max($currentPage, 1);
 
+                    $resultsPerPage = 6;  // Número de resultados por página
+                    $currentPage = isset($_GET['page']) && is_numeric($_GET['page']) ? (int) $_GET['page'] : 1;
+                    $currentPage = max($currentPage, 1); // Asegurarse de que la página no sea menor a 1
                     $startLimit = ($currentPage - 1) * $resultsPerPage;
 
                     // Búsqueda
@@ -157,24 +161,37 @@
                         $searchQuery = mysqli_real_escape_string($conexion, $_GET['buscar']);
                     }
 
-                    if (empty($searchQuery)) {
-                        // Sin búsqueda: usamos el procedimiento almacenado
-                        $query = "CALL OrdenarProductoPorFecha($resultsPerPage, $startLimit)";
-                        $result = mysqli_query($conexion, $query);
-                    } else {
-                        // Con búsqueda: hacemos búsqueda manual
-                        $query = "SELECT p.id_producto, p.nombre, p.categoria, p.marca, p.precio, p.cantidad, p.fecha_registro, p.descripcion, pr.nombre AS proveedor
-                                FROM producto p
-                                JOIN proveedor pr ON p.id_proveedor = pr.id_proveedor
-                                WHERE p.nombre LIKE '%$searchQuery%' OR p.categoria LIKE '%$searchQuery%' OR p.marca LIKE '%$searchQuery%'
-                                ORDER BY p.fecha_registro DESC
-                                LIMIT $startLimit, $resultsPerPage";
-                        $result = mysqli_query($conexion, $query);
+                    $query = "CALL OrdenarProductoPorFecha($resultsPerPage, $startLimit)";
+                    $result = mysqli_query($conexion, $query);
+                    $productos = [];
+
+                    if ($result) {
+                        while ($row = mysqli_fetch_assoc($result)) {
+                            $productos[] = $row;
+                        }
+                        mysqli_free_result($result);
+                        mysqli_next_result($conexion);  // Liberar el resultado del procedimiento almacenado
                     }
 
+                    // Filtrar productos si hay búsqueda
+                    if (!empty($searchQuery)) {
+                        $productos = array_filter($productos, function($producto) use ($searchQuery) {
+                            $busqueda = strtolower($searchQuery);
+                            return strpos(strtolower($producto['nombre']), $busqueda) !== false ||
+                                strpos(strtolower($producto['categoria']), $busqueda) !== false ||
+                                strpos(strtolower($producto['marca']), $busqueda) !== false ||
+                                strpos(strtolower($producto['proveedor']), $busqueda) !== false;
+                        });
+                    }
+
+                    // Paginación
+                    $totalRecords = count($productos);
+                    $totalPages = max(ceil($totalRecords / $resultsPerPage), 1);
+                    $productosPagina = array_slice($productos, $startLimit, $resultsPerPage);
+
                     // Mostrar resultados
-                    if (mysqli_num_rows($result) > 0) {
-                        while ($row = mysqli_fetch_assoc($result)) {
+                    if (count($productosPagina) > 0) {
+                        foreach ($productosPagina as $row) {
                             echo "<tr>";
                             echo "<td>" . htmlspecialchars($row['nombre']) . "</td>";
                             echo "<td>" . htmlspecialchars($row['categoria']) . "</td>";
@@ -187,38 +204,25 @@
                             echo "<td>
                                     <a href='producto/editar_producto.php?id=" . urlencode($row['id_producto']) . "' class='btn btn-warning btn-sm'>
                                         <i class='fas fa-edit'></i>
-                                    </a>
+                                    </a> 
                                     <a href='producto/eliminar_producto.php?id=" . urlencode($row['id_producto']) . "' class='btn btn-danger btn-sm'>
                                         <i class='fas fa-trash'></i>
                                     </a>
                                 </td>";
                             echo "</tr>";
                         }
-
-                        // Importante: liberar el resultado si llamaste a un procedimiento almacenado
-                        if (empty($searchQuery)) {
-                            mysqli_next_result($conexion);
-                        }
-
                     } else {
-                        echo "<tr><td colspan='9' class='text-center'>No se encontraron resultados</td></tr>";
+                        echo "<tr><td colspan='10' class='text-center'>No se encontraron resultados</td></tr>";
                     }
 
-                    // Contar total de productos (para paginación)
-                    $countQuery = "SELECT COUNT(*) as total FROM producto";
-                    if (!empty($searchQuery)) {
-                        $countQuery .= " WHERE nombre LIKE '%$searchQuery%' OR categoria LIKE '%$searchQuery%' OR marca LIKE '%$searchQuery%'";
-                    }
-                    $countResult = mysqli_query($conexion, $countQuery);
-                    $countRow = mysqli_fetch_assoc($countResult);
-                    $totalRecords = $countRow['total'];
-                    $totalPages = max(ceil($totalRecords / $resultsPerPage), 1);
+                    echo "</div>";
                     ?>
+
                     </tbody>
                 </table>
             </div>
 
-
+             <br>
             <nav>
                 <ul class="pagination justify-content-center">
                     <!-- Botón "Anterior" -->
@@ -283,3 +287,5 @@
             });
         });
     </script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/js/bootstrap.bundle.min.js"
+ integrity="sha384-k6d4wzSIapyDyv1kpU366/PK5hCdSbCRGRCMv+eplOQJWyd1fbcAu9OCUj5zNLiq" crossorigin="anonymous"></script>

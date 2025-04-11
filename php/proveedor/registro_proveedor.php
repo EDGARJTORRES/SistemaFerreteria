@@ -1,46 +1,44 @@
 <?php
 include("../conexion_bd.php");
 
-if (!empty($_POST["btn_registrarEmp"])) {
+if (!empty($_POST["btn_registrarProveedor"])) {
     if (
-        !empty($_POST["nombres"]) && 
-        !empty($_POST["apellido_paterno"]) && 
-        !empty($_POST["apellido_materno"]) && 
+        !empty($_POST["nombre"]) && 
+        !empty($_POST["ruc"]) && 
+        !empty($_POST["direccion"]) &&   
+        !empty($_POST["telefono"]) &&
+        !empty($_POST["email"]) &&
         !empty($_POST["fecha_registro"]) && 
-        !empty($_POST["dni"]) && 
-        !empty($_POST["telefono1"]) && 
-        !empty($_POST["estado_civil"]) && 
-        !empty($_POST["correo"])
+        !empty($_POST["sitio_web"]) && 
+        !empty($_POST["comentarios"])
     ) {
-        $nombres = $_POST['nombres'];
-        $apellido_paterno = $_POST['apellido_paterno'];
-        $apellido_materno = $_POST['apellido_materno'];
+        $nombre = $_POST['nombre'];
+        $ruc = $_POST['ruc'];
+        $direccion = $_POST['direccion'];
+        $telefono= $_POST['telefono'];
+        $email = $_POST['email'];
         $fecha_registro = $_POST['fecha_registro'];
-        $dni = $_POST['dni'];
-        $telefono1 = $_POST['telefono1'];
-        $telefono2 = isset($_POST['telefono2']) ? $_POST['telefono2'] : ''; 
-        $estado_civil = $_POST['estado_civil'];
-        $correo = $_POST['correo'];
+        $sitio_web = $_POST['sitio_web'];
+        $comentarios = $_POST['comentarios'];
 
-        // Verificar si el DNI ya existe
-        $check_sql = $conexion->prepare("SELECT dni FROM empleado WHERE dni = ?");
-        $check_sql->bind_param("s", $dni);
+        $check_sql = $conexion->prepare("SELECT ruc FROM proveedor WHERE ruc = ?");
+        $check_sql->bind_param("s", $ruc);
         $check_sql->execute();
         $check_sql->store_result();
 
         if ($check_sql->num_rows > 0) {
+            echo( "<script>alert('El RUC ingresado ya está registrado en nuestro sistema. Por favor, verifique los datos o intente con otro RUC.');</script>");
+            exit();
         } else {
-            // Preparar consulta para insertar
-            $sql = $conexion->prepare("INSERT INTO empleado
-                (nombres, apellido_paterno, apellido_materno, fecha_registro, dni, telefono1, telefono2, estado_civil, correo) 
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)");
-
+            
+            $sql = $conexion->prepare("INSERT INTO proveedor
+                (nombre,ruc,direccion,telefono,email, fecha_registro, sitio_web, comentarios) 
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?)");
             if ($sql) {
-                // Vincular parámetros
-                $sql->bind_param("sssssssss", $nombres, $apellido_paterno, $apellido_materno, $fecha_registro, $dni, $telefono1, $telefono2, $estado_civil, $correo);
+                $sql->bind_param("ssssssss", $nombre, $ruc, $direccion, $telefono, $email, $fecha_registro, $sitio_web, $comentarios);
                 $sql->execute();
                 $sql->close();
-                header("Location: ../inicio.php?target=empleado.php");
+                header("Location: ../inicio.php?target=proveedor.php");
                 exit();
             }
 

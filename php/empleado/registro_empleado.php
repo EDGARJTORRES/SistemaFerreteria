@@ -4,8 +4,7 @@ include("../conexion_bd.php");
 if (!empty($_POST["btn_registrarEmp"])) {
     if (
         !empty($_POST["nombres"]) && 
-        !empty($_POST["apellido_paterno"]) && 
-        !empty($_POST["apellido_materno"]) && 
+        !empty($_POST["apellidos"]) && 
         !empty($_POST["fecha_registro"]) && 
         !empty($_POST["dni"]) && 
         !empty($_POST["telefono1"]) && 
@@ -13,8 +12,7 @@ if (!empty($_POST["btn_registrarEmp"])) {
         !empty($_POST["correo"])
     ) {
         $nombres = $_POST['nombres'];
-        $apellido_paterno = $_POST['apellido_paterno'];
-        $apellido_materno = $_POST['apellido_materno'];
+        $apellidos = $_POST['apellidos'];
         $fecha_registro = $_POST['fecha_registro'];
         $dni = $_POST['dni'];
         $telefono1 = $_POST['telefono1'];
@@ -33,12 +31,12 @@ if (!empty($_POST["btn_registrarEmp"])) {
         } else {
             
             $sql = $conexion->prepare("INSERT INTO empleado
-                (nombres, apellido_paterno, apellido_materno, fecha_registro, dni, telefono1, telefono2, estado_civil, correo) 
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)");
+                (nombres, apellidos, fecha_registro, dni, telefono1, telefono2, estado_civil, correo) 
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?)");
 
             if ($sql) {
                 // Vincular parámetros
-                $sql->bind_param("sssssssss", $nombres, $apellido_paterno, $apellido_materno, $fecha_registro, $dni, $telefono1, $telefono2, $estado_civil, $correo);
+                $sql->bind_param("ssssssss", $nombres, $apellidos, $fecha_registro, $dni, $telefono1, $telefono2, $estado_civil, $correo);
                 $sql->execute();
                 $sql->close();
                 header("Location: ../inicio.php?target=empleado.php");

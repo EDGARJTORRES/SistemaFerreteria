@@ -1,7 +1,7 @@
     
     <link rel="stylesheet" href="../css/empleado.css">
     <title>Registro de Empleados</title>
-    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-SgOJa3DmI69IUzQ2PVdRZhwQ+dy64/BUtbMJw1MZ8t5HZApcHrRKUc4W0kG879m7" crossorigin="anonymous">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
     <link  rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
@@ -42,12 +42,8 @@
                                                 <input type="text" class="form-control" id="nombres" name="nombres" required pattern="[A-Za-zÁ-ÿ\s]+" title="Solo se permiten letras y espacios">
                                             </div>
                                             <div class="form-group col-md-6">
-                                                <label for="apellido_paterno">Apellido Paterno</label>
-                                                <input type="text" class="form-control" id="apellido_paterno" name="apellido_paterno" required pattern="[A-Za-zÁ-ÿ\s]+" title="Solo se permiten letras y espacios">
-                                            </div>
-                                            <div class="form-group col-md-6">
-                                                <label for="apellido_materno">Apellido Materno</label>
-                                                <input type="text" class="form-control" id="apellido_materno" name="apellido_materno" required pattern="[A-Za-zÁ-ÿ\s]+" title="Solo se permiten letras y espacios">
+                                                <label for="apellidos">Apellidos</label>
+                                                <input type="text" class="form-control" id="apellidos" name="apellidos" required pattern="[A-Za-zÁ-ÿ\s]+" title="Solo se permiten letras y espacios">
                                             </div>
                                             <div class="form-group col-md-6">
                                                 <label for="fecha_registro">Fecha de Registro</label>
@@ -83,7 +79,7 @@
                                                     <option value="viudo">Viudo</option>
                                                 </select>
                                             </div>
-                                            <div class="form-group col-md-12">
+                                            <div class="form-group col-md-6">
                                                 <label for="correo">Correo Electrónico</label>
                                                 <input type="email" class="form-control" id="correo" name="correo" required>
                                             </div>
@@ -135,20 +131,19 @@
                 </div>
 
             </form>
-            <div class="table-responsive">
-                <table class="table table-hover table-bordered">
-                    <thead class="thead-dark">
+            <div class="table-table-responsive mx-n1 px-1 scrollbar">
+                <table class="table fs-9 mb-0 border-top border-translucent table-hover">
+                    <thead>
                         <tr>
-                            <th>Nombres</th>
-                            <th>Apellido Paterno</th>
-                            <th>Apellido Materno</th>
-                            <th>Fecha de Registro</th>
-                            <th>DNI</th>
-                            <th>Teléfono 1</th>
-                            <th>Teléfono 2</th>
-                            <th>Estado Civil</th>
-                            <th>Correo Electrónico</th>
-                            <th>Acc.</th>
+                            <th class="sort white-space-nowrap align-middle desc" scope="col">Nombres</th>
+                            <th class="sort white-space-nowrap align-middle desc" scope="col">Apellidos</th>
+                            <th class="sort white-space-nowrap align-middle desc" scope="col">Fecha de Registro</th>
+                            <th class="sort white-space-nowrap align-middle desc" scope="col">DNI</th>
+                            <th class="sort white-space-nowrap align-middle desc" scope="col">Teléfono 1</th>
+                            <th class="sort white-space-nowrap align-middle desc" scope="col">Teléfono 2</th>
+                            <th class="sort white-space-nowrap align-middle desc" scope="col">Estado Civil</th>
+                            <th class="sort white-space-nowrap align-middle desc" scope="col">Correo Electrónico</th>
+                            <th class="sort white-space-nowrap align-middle desc" scope="col">Acc.</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -176,8 +171,7 @@
                             $empleados = array_filter($empleados, function($empleado) use ($searchQuery) {
                                 $busqueda = strtolower($searchQuery);
                                 return strpos(strtolower($empleado['nombres']), $busqueda) !== false ||
-                                    strpos(strtolower($empleado['apellido_paterno']), $busqueda) !== false ||
-                                    strpos(strtolower($empleado['apellido_materno']), $busqueda) !== false ||
+                                    strpos(strtolower($empleado['apellidos']), $busqueda) !== false ||
                                     strpos(strtolower($empleado['dni']), $busqueda) !== false;
                             });
                         }
@@ -188,8 +182,7 @@
                             foreach ($empleadosPagina as $row) {
                                 echo "<tr>";
                                 echo "<td>" . htmlspecialchars($row['nombres']) . "</td>";
-                                echo "<td>" . htmlspecialchars($row['apellido_paterno']) . "</td>";
-                                echo "<td>" . htmlspecialchars($row['apellido_materno']) . "</td>";
+                                echo "<td>" . htmlspecialchars($row['apellidos']) . "</td>";
                                 echo "<td>" . htmlspecialchars($row['fecha_registro']) . "</td>";
                                 echo "<td>" . htmlspecialchars($row['dni']) . "</td>";
                                 echo "<td>" . htmlspecialchars($row['telefono1']) . "</td>";
@@ -197,14 +190,88 @@
                                 echo "<td>" . htmlspecialchars($row['estado_civil']) . "</td>";
                                 echo "<td>" . htmlspecialchars($row['correo']) . "</td>";
                                 echo "<td>
-                                        <a href='empleado/editar_empleado.php?id=" . urlencode($row['id_empleado']) . "' class='btn btn-warning btn-sm'>
+                                         <button class='btn btn-warning btn-sm me-1' data-bs-toggle='modal' data-bs-target='#modalEditarEmpleado" . $row['id_empleado'] . "'>
                                             <i class='fas fa-edit'></i>
-                                        </a> 
+                                        </button>
                                         <a href='empleado/eliminar_empleado.php?id=" . urlencode($row['id_empleado']) . "' class='btn btn-danger btn-sm'>
                                             <i class='fas fa-trash'></i>
                                         </a>
                                     </td>";
                                 echo "</tr>";
+                                 echo '
+                                    <div class="modal fade" id="modalEditarEmpleado' . $row['id_empleado'] . '" tabindex="-1" aria-labelledby="modalLabel' . $row['id_empleado'] . '" aria-hidden="true">
+                                        <div class="modal-dialog">
+                                            <form method="POST" action="empleado/editar_empleado.php">
+                                            <div class="modal-content">
+                                                <div class="modal-header">
+                                                    <h5 class="modal-title titulo1" id="modalLabel' . $row['id_empleado'] . '"><i class="fas fa-user-tie"></i>Editar Empleado</h5>
+                                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                                                </div>
+                                                <div class="modal-body">
+                                                <input type="hidden" name="id_empleado" value="' . $row['id_empleado'] . '">
+                                                <div class="form-row">
+                                                    <div class="form-group col-md-6">
+                                                        <div class="mb-3">
+                                                            <label>Nombres</label>
+                                                            <input type="text" name="nombres" class="form-control" value="' . $row['nombres'] . '">
+                                                        </div>
+                                                    </div>
+                                                    <div class="form-group col-md-6">
+                                                        <div class="mb-3">
+                                                            <label>Apellidos</label>
+                                                            <input type="text" name="apellidos" class="form-control" value="' . $row['apellidos'] . '">
+                                                        </div>
+                                                    </div>
+                                                    <div class="form-group col-md-6">
+                                                        <div class="mb-3">
+                                                            <label>Fecha de Registro</label>
+                                                            <input type="date" name="fecha_registro" class="form-control" value="' . $row['fecha_registro'] . '">
+                                                        </div> 
+                                                    </div>
+                                                    <div class="form-group col-md-6">
+                                                        <div class="mb-3">
+                                                            <label>DNI</label>
+                                                            <input type="text" name="dni" class="form-control" value="' . $row['dni'] . '">
+                                                        </div>
+                                                    </div>
+                                                    <div class="form-group col-md-6">
+                                                        <div class="mb-3">
+                                                            <label>Teléfono 1</label>
+                                                            <input type="text" name="telefono1" class="form-control" value="' . $row['telefono1'] . '">
+                                                        </div>
+                                                    </div>
+                                                    <div class="form-group col-md-6">   
+                                                        <div class="mb-3">
+                                                            <label>Teléfono 2</label>
+                                                            <input type="text" name="telefono2" class="form-control" value="' . $row['telefono2'] . '">
+                                                        </div>
+                                                    </div>
+                                                    <div class="form-group col-md-6">    
+                                                        <div class="mb-3">
+                                                            <label>Estado Civil</label>
+                                                            <select name="estado_civil" class="form-control">
+                                                                <option value="soltero" ' . ($row['estado_civil'] == 'soltero' ? 'selected' : '') . '>Soltero</option>
+                                                                <option value="casado" ' . ($row['estado_civil'] == 'casado' ? 'selected' : '') . '>Casado</option>
+                                                                <option value="divorciado" ' . ($row['estado_civil'] == 'divorciado' ? 'selected' : '') . '>Divorciado</option>
+                                                                <option value="viudo" ' . ($row['estado_civil'] == 'viudo' ? 'selected' : '') . '>Viudo</option>
+                                                            </select>
+                                                        </div>
+                                                    </div>
+                                                    <div class="form-group col-md-6">    
+                                                        <div class="mb-3">
+                                                            <label>Correo Electrónico</label>
+                                                            <input type="email" name="correo" class="form-control" value="' . $row['correo'] . '">
+                                                        </div>
+                                                     </div>              
+                                            </div>
+                                            <div class="modal-footer">
+                                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                                                <button type="submit" name="update" class="btn btn-primary">Guardar Cambios</button>
+                                                </div>
+                                            </div>
+                                            </form>
+                                        </div>
+                                    </div>';
                             }
                         } else {
                             echo "<tr><td colspan='10' class='text-center'>No se encontraron resultados</td></tr>";
@@ -213,7 +280,7 @@
                         </tbody>
                 </table>
             </div>
-
+            <br>   
             <nav>
                 <ul class="pagination justify-content-center">
                     <!-- Botón "Anterior" -->
@@ -295,3 +362,5 @@ $(document).ready(function() {
     });
 });
 </script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/js/bootstrap.bundle.min.js" 
+integrity="sha384-k6d4wzSIapyDyv1kpU366/PK5hCdSbCRGRCMv+eplOQJWyd1fbcAu9OCUj5zNLiq" crossorigin="anonymous"></script>

@@ -1,12 +1,12 @@
     
     <link rel="stylesheet" href="../css/empleado.css">
-    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css" rel="stylesheet" 
+    integrity="sha384-SgOJa3DmI69IUzQ2PVdRZhwQ+dy64/BUtbMJw1MZ8t5HZApcHrRKUc4W0kG879m7" crossorigin="anonymous">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
     <link  rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
     <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.bundle.min.js"></script>
    <div class="container">
         <div class="container mt-0 mb-0">
             <div class="form-row">
@@ -34,7 +34,7 @@
                                     </button>
                                 </div>
                                 <div class="modal-body">
-                                    <form action="empleado/registro_empleado.php" method="POST" id="form">
+                                    <form action="proveedor/registro_proveedor.php" method="POST" id="form">
                                         <div class="form-row">
                                             <div class="form-group col-md-6">
                                                 <label for="nombre">Nombre</label>
@@ -67,7 +67,7 @@
                                             </div>
                                             <div class="form-group col-md-12">
                                                 <label for="sitio_web">Sitio Web</label>
-                                                <input type="url" class="form-control" id="sitio_web" name="sitio_web" placeholder="https://www.empresa.com" required>
+                                                <input type="url" class="form-control" id="sitio_web" name="sitio_web" placeholder="www.empresa.com" required>
                                             </div>
                                             <div class="form-group col-md-12">
                                                 <label for="comentarios">Comentarios</label>
@@ -121,19 +121,19 @@
                 </div>
 
             </form>
-            <div class="table-responsive">
-                <table class="table table-hover table-bordered">
-                    <thead class="thead-dark">
+            <div class="table-table-responsive mx-n1 px-1 scrollbar">
+                 <table class="table fs-9 mb-0 border-top border-translucent table-hover">
+                    <thead>
                         <tr>
-                            <th>Nombre</th>
-                            <th>Ruc</th>
-                            <th>Direccion</th>
-                            <th>Telefono</th>
-                            <th>Correo Electrónico</th>
-                            <th>Fecha de Registro</th>
-                            <th>Sitio Web</th>
-                            <th>Comentarios</th>
-                            <th>Acc.</th>
+                            <th class="sort white-space-nowrap align-middle desc " scope="col">Nombre</th>
+                            <th class="sort white-space-nowrap align-middle desc " scope="col">Ruc</th>
+                            <th class="sort white-space-nowrap align-middle desc " scope="col">Direccion</th>
+                            <th class="sort white-space-nowrap align-middle desc " scope="col">Telefono</th>
+                            <th class="sort white-space-nowrap align-middle desc " scope="col">Correo Electrónico</th>
+                            <th class="sort white-space-nowrap align-middle desc " scope="col">Fecha de Registro</th>
+                            <th class="sort white-space-nowrap align-middle desc " scope="col">Sitio Web</th>
+                            <th class="sort white-space-nowrap align-middle desc " scope="col">Comentarios</th>
+                            <th class="sort white-space-nowrap align-middle desc " scope="col">Acc.</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -192,14 +192,14 @@
                                 echo "</tr>";
                             }
                         } else {
-                            echo "<tr><td colspan='8' class='text-center'>No se encontraron resultados</td></tr>";
+                            echo "<tr><td colspan='10' class='text-center'>No se encontraron resultados</td></tr>";
                         }
                         ?>
                     </tbody>
 
                 </table>
             </div>
-
+<br>
             <nav>
                 <ul class="pagination justify-content-center">
                     <li class="page-item <?php if ($currentPage == 1) echo 'disabled'; ?>">
@@ -236,3 +236,4 @@
             });
         });
     </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/js/bootstrap.bundle.min.js" integrity="sha384-k6d4wzSIapyDyv1kpU366/PK5hCdSbCRGRCMv+eplOQJWyd1fbcAu9OCUj5zNLiq" crossorigin="anonymous"></script>

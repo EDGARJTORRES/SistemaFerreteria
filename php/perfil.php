@@ -11,19 +11,6 @@
     <link  rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.bundle.min.js"></script>
-    <style>
-     .titulo {
-      color: #004085;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      background-color:rgb(247, 249, 250);
-      padding: 10px 15px;
-      border-left: 5px solid  #17a2b8;
-      border-radius: 6px;
-    }
-    
-    </style>
 </head>
 <body>
     <div class="container mt-3">
@@ -40,7 +27,7 @@
 
                     $id_usuario = $_SESSION["id_usuario"];
 
-                    $stmt = $conexion->prepare("CALL sp_obtener_usuario_con_cargo(?)");
+                    $stmt = $conexion->prepare("CALL sp_obtener_nombreusuario_con_cargo(?)");
                     $stmt->bind_param("i", $id_usuario);
                     $stmt->execute();
                     $resultado = $stmt->get_result();
@@ -54,7 +41,7 @@
                             <div class="col-md-4 mb-0">
                                 <div class="info-box">
                                     <h4 class="mb-4"><i class="fas fa-user-circle me-2" style="margin-right: 10px;"></i>Nombre:</h4>
-                                    <p class="lead" style="color: #343a40;">' . htmlspecialchars($row["usuario"]) . '</p>
+                                    <p class="lead" style="color: #343a40;">' . htmlspecialchars($row["nombres"]) . '</p>
                                 </div>
                             </div>
                             <div class="col-md-4 mb-0">
